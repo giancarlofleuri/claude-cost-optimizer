@@ -29,8 +29,12 @@ jobs:
 
       - name: Syntax check
         run: |
-          python3 -m py_compile scripts/posthog_hook.py
+          python3 -m py_compile scripts/posthog_hook.py tests/test_posthog_hook.py
 
       - name: Import test
         run: |
           python3 -c "import sys; sys.path.insert(0, 'scripts'); import posthog_hook; print('Import OK')"
+
+      - name: Unit tests (hermetic)
+        run: |
+          python3 -m unittest discover -s tests -p "test_*.py" -v
